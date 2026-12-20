@@ -10,10 +10,9 @@ import net.minecraft.util.RandomSource;
 
 public class SteamParticle extends SingleQuadParticle
 {
-//	private final SpriteSet sprites;
-
 	protected SteamParticle(ClientLevel level, double x, double y, double z, double motionX, double motionY, double motionZ, SpriteSet sprites) {
 		super(level, x, y, z, sprites.first());
+		this.setSprite(sprites.get(this.random));
 		this.scale(2.0F);
 		this.setSize(0.25F, 0.25F);
 
@@ -23,8 +22,6 @@ public class SteamParticle extends SingleQuadParticle
 		this.xd = motionX;
 		this.yd = motionY + (double) (this.random.nextFloat() / 500.0F);
 		this.zd = motionZ;
-
-//		this.sprites = sprites;
 	}
 
 	@Override

@@ -70,6 +70,7 @@ public class ItemTags extends ItemTagsProvider
 			.add(ModItems.ONION.get())
 			.add(ModItems.RICE.get())
 			.add(ModItems.CABBAGE_SEEDS.get())
+			.add(ModItems.TOMATO_SEEDS.get())
 			.add(ModItems.RICE_PANICLE.get());
 
 		tag(net.minecraft.tags.ItemTags.DURABILITY_ENCHANTABLE).addTag(ModTags.Items.KNIVES).add(ModItems.SKILLET.get());
