@@ -2,6 +2,7 @@ package vectorwing.farmersdelight.common.world;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -19,6 +20,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
+import net.minecraft.world.level.levelgen.feature.configurations.SimpleRandomFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.RandomizedIntStateProvider;
 import net.minecraft.world.level.levelgen.feature.stateproviders.SimpleStateProvider;
@@ -37,7 +39,6 @@ import java.util.List;
 @SuppressWarnings("SameParameterValue")
 public class WildCropGeneration
 {
-	// TODO: Random offsets and block target rules were moved to PlacedFeature. You'll have to rewrite some things...
 	public static ResourceKey<ConfiguredFeature<?, ?>> FEATURE_PATCH_SANDY_SHRUB = registerConfiguredFeatureKey("patch_sandy_shrub");
 	public static ResourceKey<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_CABBAGES = registerConfiguredFeatureKey("patch_wild_cabbages");
 	public static ResourceKey<ConfiguredFeature<?, ?>> FEATURE_PATCH_WILD_ONIONS = registerConfiguredFeatureKey("patch_wild_onions");
@@ -69,8 +70,8 @@ public class WildCropGeneration
 
 	public static void bootstrapConfiguredFeatures(BootstrapContext<ConfiguredFeature<?, ?>> context) {
 		context.register(FEATURE_PATCH_SANDY_SHRUB, new ConfiguredFeature<>(
-			Feature.SIMPLE_BLOCK,
-			new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.SANDY_SHRUB.get()))
+			Feature.SIMPLE_RANDOM_SELECTOR,
+			new SimpleRandomFeatureConfiguration(HolderSet.direct(sandyShrubPatchPlacement()))
 		));
 		context.register(FEATURE_PATCH_WILD_CABBAGES, wildCropConfiguredFeature(
 			ModBlocks.WILD_CABBAGES.get(),
@@ -126,6 +127,23 @@ public class WildCropGeneration
 		context.register(PATCH_WILD_RICE, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_WILD_RICE, 20));
 		context.register(PATCH_BROWN_MUSHROOM_COLONIES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_BROWN_MUSHROOM_COLONIES, 15));
 		context.register(PATCH_RED_MUSHROOM_COLONIES, createPlacedFeature(configuredFeatureLookup, FEATURE_PATCH_RED_MUSHROOM_COLONIES, 15));
+	}
+
+	private static Holder<PlacedFeature> sandyShrubPatchPlacement() {
+		return Holder.direct(new PlacedFeature(
+			Holder.direct(new ConfiguredFeature<>(
+				Feature.SIMPLE_BLOCK,
+				new SimpleBlockConfiguration(SimpleStateProvider.simple(ModBlocks.SANDY_SHRUB.get()))
+			)),
+			List.of(
+				CountPlacement.of(32),
+				RandomOffsetPlacement.ofTriangle(2, 3),
+				BlockPredicateFilter.forPredicate(BlockPredicate.allOf(
+					BlockPredicate.matchesBlocks(Blocks.AIR),
+					BlockPredicate.matchesTag(new Vec3i(0, -1, 0), BlockTags.SAND)
+				))
+			)
+		));
 	}
 
 	private static ConfiguredFeature<?, ?> wildCropConfiguredFeature(Block primaryBlock, Block secondaryBlock, TagKey<Block> blocksToTarget) {
