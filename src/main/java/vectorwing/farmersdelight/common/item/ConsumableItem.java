@@ -54,7 +54,9 @@ public class ConsumableItem extends Item
 			this.affectConsumer(stack, level, consumer);
 		}
 
-		if (stack.get(DataComponents.FOOD) != null) {
+		ItemStackTemplate containerTemplate = stack.getCraftingRemainder();
+
+		if (stack.get(DataComponents.CONSUMABLE) != null) {
 			super.finishUsingItem(stack, level, consumer);
 		} else {
 			Player player = consumer instanceof Player ? (Player) consumer : null;
@@ -68,8 +70,6 @@ public class ConsumableItem extends Item
 				}
 			}
 		}
-
-		ItemStackTemplate containerTemplate = stack.getCraftingRemainder();
 
 		if (containerTemplate != null) {
 			ItemStack containerStack = containerTemplate.create();
