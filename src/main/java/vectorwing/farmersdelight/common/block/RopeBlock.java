@@ -53,10 +53,9 @@ public class RopeBlock extends IronBarsBlock
 
 	protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
 		if (stack.is(ModItems.ROPE.get())) {
-			// TODO: Find equivalent to InteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION.
-			return InteractionResult.SUCCESS;
+			return InteractionResult.PASS;
 		}
-		return InteractionResult.PASS;
+		return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
 	}
 
 	@Override

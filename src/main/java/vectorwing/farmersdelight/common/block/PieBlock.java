@@ -16,6 +16,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.consume_effects.ConsumeEffect;
+import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -98,7 +100,7 @@ public class PieBlock extends Block
 			return cutSlice(level, pos, state, player, heldStack.getItem());
 		}
 
-		return InteractionResult.PASS;
+		return super.useItemOn(heldStack, state, level, pos, player, hand, hit);
 	}
 
 	protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
@@ -129,13 +131,14 @@ public class PieBlock extends Block
 				player.getFoodData().eat(sliceFood);
 			}
 
-			// TODO: Seems you can just call this now. See if this is equivalent, now that we have two foodstuff components.
-			sliceStack.finishUsingItem(level, player);
-//			for (ConsumeEffect effect : sliceEffects.onConsumeEffects()) {
-//				if (!level.isClientSide() && level.getRandom().nextFloat() < effect.probability()) {
-//					player.addEffect(effect.effect());
-//				}
-//			}
+			if (!level.isClientSide()) {
+				Consumable sliceConsumable = sliceStack.get(DataComponents.CONSUMABLE);
+				if (sliceConsumable != null) {
+					for (ConsumeEffect effect : sliceConsumable.onConsumeEffects()) {
+						effect.apply(level, sliceStack, player);
+					}
+				}
+			}
 
 			int bites = state.getValue(BITES);
 			if (bites < getMaxBites() - 1) {
