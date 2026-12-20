@@ -1,39 +1,75 @@
 package vectorwing.farmersdelight.data;
 
 import com.google.common.collect.Sets;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.ItemModelOutput;
+import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.model.ItemModelUtils;
+import net.minecraft.client.data.models.model.ModelInstance;
+import net.minecraft.client.data.models.model.ModelLocationUtils;
+import net.minecraft.client.data.models.model.ModelTemplate;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.world.level.block.Block;
 import vectorwing.farmersdelight.FarmersDelight;
+import vectorwing.farmersdelight.client.renderer.SkilletItemRenderer;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
 import java.util.*;
+import java.util.function.BiConsumer;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Credits to Vazkii and team for some references on mass-reading blocks to datagen!
  */
-public class ItemModels extends ItemModelProvider
+public class ItemModels extends ModelProvider
 {
-	public static final String GENERATED = "item/generated";
-	public static final String HANDHELD = "item/handheld";
 	public static final Identifier MUG = Identifier.fromNamespaceAndPath(FarmersDelight.MODID, "item/mug");
 
-	public ItemModels(PackOutput output, ExistingFileHelper existingFileHelper) {
-		super(output, FarmersDelight.MODID, existingFileHelper);
+	private static final ModelTemplate MUG_MODEL = new ModelTemplate(Optional.of(MUG), Optional.empty(), TextureSlot.LAYER0);
+
+	private final Set<Identifier> createdModels = new HashSet<>();
+	private ItemModelOutput itemModelOutput;
+	private BiConsumer<Identifier, ModelInstance> modelOutput;
+
+	public ItemModels(PackOutput output) {
+		super(output, FarmersDelight.MODID);
 	}
 
 	@Override
-	protected void registerModels() {
-		Set<Item> items = BuiltInRegistries.ITEM.stream().filter(i -> FarmersDelight.MODID.equals(BuiltInRegistries.ITEM.getKey(i).getNamespace()))
+	protected Stream<Holder<Block>> getKnownBlocks() {
+		return Stream.empty();
+	}
+
+	@Override
+	public String getName() {
+		return "Item Models - " + FarmersDelight.MODID;
+	}
+
+	@Override
+	protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+		this.createdModels.clear();
+		this.itemModelOutput = itemModels.itemModelOutput;
+		this.modelOutput = itemModels.modelOutput;
+
+		Set<Item> items = BuiltInRegistries.ITEM.listElements()
+				.filter(holder -> FarmersDelight.MODID.equals(holder.getKey().identifier().getNamespace()))
+				.map(holder -> holder.value())
 				.collect(Collectors.toSet());
 
 		// Specific cases
+		this.itemModelOutput.accept(ModItems.SKILLET.get(), new SkilletItemRenderer.Unbaked(resourceItem("skillet"), resourceItem("skillet_cooking")));
 		items.remove(ModItems.SKILLET.get());
 
 		itemGeneratedModel(ModItems.WILD_RICE.get(), resourceBlock(itemName(ModItems.WILD_RICE.get()) + "_top"));
@@ -117,7 +153,7 @@ public class ItemModels extends ItemModelProvider
 				ModItems.GLEAMING_SALAD_BLOCK.get(),
 				ModItems.RICE_ROLL_MEDLEY_BLOCK.get()
 		);
-		takeAll(items, spriteBlockItems.toArray(new Item[0])).forEach(item -> withExistingParent(itemName(item), GENERATED).texture("layer0", resourceItem(itemName(item))));
+		takeAll(items, spriteBlockItems.toArray(new Item[0])).forEach(item -> itemGeneratedModel(item, resourceItem(itemName(item))));
 
 		// Blocks with flat block textures for their items
 		Set<Item> flatBlockItems = Sets.newHashSet(
@@ -153,23 +189,38 @@ public class ItemModels extends ItemModelProvider
 	}
 
 	public void blockBasedModel(Item item, String suffix) {
-		withExistingParent(itemName(item), resourceBlock(itemName(item) + suffix));
+		blockBasedModel(item, resourceBlock(itemName(item) + suffix));
 	}
 
 	public void blockBasedModel(Item item, Identifier block) {
-		withExistingParent(itemName(item), block);
+		clientItem(item, createModel(ModelLocationUtils.getModelLocation(item), new ModelTemplate(Optional.of(block), Optional.empty()), new TextureMapping()));
 	}
 
 	public void itemHandheldModel(Item item, Identifier texture) {
-		withExistingParent(itemName(item), HANDHELD).texture("layer0", texture);
+		clientItem(item, flatItemModel(item, ModelTemplates.FLAT_HANDHELD_ITEM, texture));
 	}
 
 	public void itemGeneratedModel(Item item, Identifier texture) {
-		withExistingParent(itemName(item), GENERATED).texture("layer0", texture);
+		clientItem(item, flatItemModel(item, ModelTemplates.FLAT_ITEM, texture));
 	}
 
 	public void itemMugModel(Item item, Identifier texture) {
-		withExistingParent(itemName(item), MUG).texture("layer0", texture);
+		clientItem(item, flatItemModel(item, MUG_MODEL, texture));
+	}
+
+	private Identifier flatItemModel(Item item, ModelTemplate template, Identifier texture) {
+		return createModel(ModelLocationUtils.getModelLocation(item), template, TextureMapping.singleSlot(TextureSlot.LAYER0, new Material(texture)));
+	}
+
+	private void clientItem(Item item, Identifier model) {
+		this.itemModelOutput.accept(item, ItemModelUtils.plainModel(model));
+	}
+
+	private Identifier createModel(Identifier target, ModelTemplate template, TextureMapping mapping) {
+		if (this.createdModels.add(target)) {
+			template.create(target, mapping, this.modelOutput);
+		}
+		return target;
 	}
 
 	private String itemName(Item item) {

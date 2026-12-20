@@ -1,0 +1,7 @@
+{
+  "model": {
+    "type": "farmersdelight:skillet",
+    "cooking_model": "farmersdelight:item/skillet_cooking",
+    "model": "farmersdelight:item/skillet"
+  }
+}
