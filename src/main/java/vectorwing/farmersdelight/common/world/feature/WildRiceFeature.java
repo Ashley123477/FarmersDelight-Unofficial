@@ -2,11 +2,13 @@ package vectorwing.farmersdelight.common.world.feature;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -15,6 +17,10 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 
 public class WildRiceFeature extends Feature<NoneFeatureConfiguration>
 {
+	private static final int TRIES = 96;
+	private static final int XZ_SPREAD = 7;
+	private static final int Y_SPREAD = 3;
+
 	public WildRiceFeature(Codec<NoneFeatureConfiguration> configFactoryIn) {
 		super(configFactoryIn);
 	}
@@ -23,15 +29,27 @@ public class WildRiceFeature extends Feature<NoneFeatureConfiguration>
 	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
 		WorldGenLevel level = context.level();
 		BlockPos origin = context.origin();
+		RandomSource random = context.random();
+		BlockPos blockpos = level.getHeightmapPos(Heightmap.Types.OCEAN_FLOOR_WG, origin);
 
-		if (level.getBlockState(origin).getBlock() == Blocks.WATER && level.getBlockState(origin.above()).getBlock() == Blocks.AIR) {
-			BlockState bottomRiceState = ModBlocks.WILD_RICE.get().defaultBlockState().setValue(WildRiceBlock.HALF, DoubleBlockHalf.LOWER);
-			if (bottomRiceState.canSurvive(level, origin)) {
-				DoublePlantBlock.placeAt(level, bottomRiceState, origin, 2);
-				return true;
+		int i = 0;
+		BlockPos.MutableBlockPos blockpos$mutable = new BlockPos.MutableBlockPos();
+
+		for (int j = 0; j < TRIES; ++j) {
+			blockpos$mutable.set(blockpos).move(
+					random.nextInt(XZ_SPREAD + 1) - random.nextInt(XZ_SPREAD + 1),
+					random.nextInt(Y_SPREAD + 1) - random.nextInt(Y_SPREAD + 1),
+					random.nextInt(XZ_SPREAD + 1) - random.nextInt(XZ_SPREAD + 1));
+
+			if (level.getBlockState(blockpos$mutable).getBlock() == Blocks.WATER && level.getBlockState(blockpos$mutable.above()).getBlock() == Blocks.AIR) {
+				BlockState bottomRiceState = ModBlocks.WILD_RICE.get().defaultBlockState().setValue(WildRiceBlock.HALF, DoubleBlockHalf.LOWER);
+				if (bottomRiceState.canSurvive(level, blockpos$mutable)) {
+					DoublePlantBlock.placeAt(level, bottomRiceState, blockpos$mutable, 2);
+					++i;
+				}
 			}
 		}
 
-		return false;
+		return i > 0;
 	}
 }
