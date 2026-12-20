@@ -26,6 +26,7 @@ public class RopeFenceGateBlock extends FenceGateBlock
 		super(props, ModSounds.BLOCK_ROPE_FENCE_GATE_OPEN.get(), ModSounds.BLOCK_ROPE_FENCE_GATE_CLOSE.get());
 	}
 
+	@Override
 	protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
 		Direction.Axis axis = directionToNeighbour.getAxis();
 		if (state.getValue(FACING).getClockWise().getAxis() != axis) {

@@ -26,6 +26,7 @@ import net.neoforged.neoforge.common.loot.LootTableIdCondition;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.RicePaniclesBlock;
 import vectorwing.farmersdelight.common.loot.modifier.AddItemModifier;
+import vectorwing.farmersdelight.common.loot.modifier.FDAddTableLootModifier;
 import vectorwing.farmersdelight.common.loot.modifier.PastrySlicingModifier;
 import vectorwing.farmersdelight.common.loot.modifier.ReplaceItemModifier;
 import vectorwing.farmersdelight.common.registry.ModBlocks;
@@ -79,7 +80,8 @@ public class LootModifiers extends GlobalLootModifierProvider
 		this.add("scavenging_string", this.addItemOnKnifeKill(items, entityTypes, Items.STRING, EntityType.SPIDER, EntityType.CAVE_SPIDER));
 		this.add("scavenging_pumpkin", new ReplaceItemModifier(new LootItemCondition[]{
 			LootItemBlockStatePropertyCondition.hasBlockStateProperties(Blocks.PUMPKIN).build(),
-			hasSilkTouch().build()
+			MatchTool.toolMatches(ItemPredicate.Builder.item().of(items, ModTags.Items.KNIVES))
+				.and(hasSilkTouch().invert()).build()
 		}, Items.PUMPKIN, ModItems.PUMPKIN_SLICE.get(), 4));
 
 		// Pastry Slicing
@@ -99,7 +101,7 @@ public class LootModifiers extends GlobalLootModifierProvider
 	}
 
 	private AddTableLootModifier addNewLootPool(ResourceKey<LootTable> lootToAddTo, ResourceKey<LootTable> newPool) {
-		return new AddTableLootModifier(new LootItemCondition[]{LootTableIdCondition.builder(lootToAddTo.registry()).build()}, IGlobalLootModifier.DEFAULT_PRIORITY, newPool);
+		return new FDAddTableLootModifier(new LootItemCondition[]{LootTableIdCondition.builder(lootToAddTo.identifier()).build()}, newPool);
 	}
 
 	private AddItemModifier addItemOnPlayerKill(HolderGetter<EntityType<?>> entityTypes, Item item, float chance, EntityType<?>... entity) {

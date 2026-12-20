@@ -51,13 +51,6 @@ public class ModItems
 		return ITEMS.register(name, () -> function.apply(properties));
 	}
 
-	private static Supplier<Item> registerFuelWithTab(final String name, final Item.Properties properties, final int burnTime) {
-		properties.setId(key(name));
-		Supplier<Item> item = ITEMS.register(name, () -> new FuelItem(properties, burnTime));
-		CREATIVE_TAB_ITEMS.add(item);
-		return item;
-	}
-
 	private static Supplier<Item> registerBlockWithTab(final String name, final BiFunction<Block, Item.Properties, Item> function, final Block block, final Item.Properties properties) {
 		properties.setId(key(name));
 		properties.useBlockDescriptionPrefix();
@@ -69,14 +62,6 @@ public class ModItems
 	private static Supplier<Item> registerItemNameBlockWithTab(final String name, final BiFunction<Block, Item.Properties, Item> function, final Block block, final Item.Properties properties) {
 		properties.setId(key(name));
 		Supplier<Item> item = ITEMS.register(name, () -> function.apply(block, properties));
-		CREATIVE_TAB_ITEMS.add(item);
-		return item;
-	}
-
-	private static Supplier<Item> registerFuelBlockWithTab(final String name, final Block block, final Item.Properties properties, final int burnTime) {
-		properties.setId(key(name));
-		properties.useBlockDescriptionPrefix();
-		Supplier<Item> item = ITEMS.register(name, () -> new FuelBlockItem(block, properties, burnTime));
 		CREATIVE_TAB_ITEMS.add(item);
 		return item;
 	}
@@ -144,12 +129,18 @@ public class ModItems
 			.attributes(SkilletItem.createAttributes(SkilletItem.SKILLET_MATERIAL, 5.0F, -3.1F))
 			.component(DataComponents.TOOL, new Tool(Collections.emptyList(), 1.0F, 1, false))
 			.component(DataComponents.WEAPON, new Weapon(1)));
-	public static final Supplier<Item> CUTTING_BOARD = registerFuelBlockWithTab("cutting_board",
-		ModBlocks.CUTTING_BOARD.get(), basicItem(), 200);
-	public static final Supplier<Item> WOODEN_BASKET = registerFuelBlockWithTab("wooden_basket",
-		ModBlocks.WOODEN_BASKET.get(), basicItem(), 300);
-	public static final Supplier<Item> BAMBOO_BASKET = registerFuelBlockWithTab("bamboo_basket",
-		ModBlocks.BAMBOO_BASKET.get(), basicItem(), 300);
+	public static final Supplier<Item> CUTTING_BOARD = registerBlockWithTab("cutting_board",
+		BlockItem::new, ModBlocks.CUTTING_BOARD.get(), basicItem());
+	public static final Supplier<Item> WOODEN_BASKET = registerBlockWithTab("wooden_basket",
+		BlockItem::new, ModBlocks.WOODEN_BASKET.get(), basicItem());
+	public static final Supplier<Item> BAMBOO_BASKET = registerBlockWithTab("bamboo_basket",
+		BlockItem::new, ModBlocks.BAMBOO_BASKET.get(), basicItem());
+
+	/**
+	 * Deprecated reference added for backwards compatibility. Use BAMBOO_BASKET instead.
+	 */
+	@Deprecated(forRemoval = true)
+	public static final Supplier<Item> BASKET = BAMBOO_BASKET;
 
 	public static final Supplier<Item> CARROT_CRATE = registerBlockWithTab("carrot_crate",
 		BlockItem::new, ModBlocks.CARROT_CRATE.get(), basicItem());
@@ -170,41 +161,41 @@ public class ModItems
 	public static final Supplier<Item> STRAW_BALE = registerBlockWithTab("straw_bale",
 		BlockItem::new, ModBlocks.STRAW_BALE.get(), basicItem());
 
-	public static final Supplier<Item> SAFETY_NET = registerFuelBlockWithTab("safety_net",
-		ModBlocks.SAFETY_NET.get(), basicItem(), 200);
-	public static final Supplier<Item> OAK_CABINET = registerFuelBlockWithTab("oak_cabinet",
-		ModBlocks.OAK_CABINET.get(), basicItem(), 300);
-	public static final Supplier<Item> SPRUCE_CABINET = registerFuelBlockWithTab("spruce_cabinet",
-		ModBlocks.SPRUCE_CABINET.get(), basicItem(), 300);
-	public static final Supplier<Item> BIRCH_CABINET = registerFuelBlockWithTab("birch_cabinet",
-		ModBlocks.BIRCH_CABINET.get(), basicItem(), 300);
-	public static final Supplier<Item> JUNGLE_CABINET = registerFuelBlockWithTab("jungle_cabinet",
-		ModBlocks.JUNGLE_CABINET.get(), basicItem(), 300);
-	public static final Supplier<Item> ACACIA_CABINET = registerFuelBlockWithTab("acacia_cabinet",
-		ModBlocks.ACACIA_CABINET.get(), basicItem(), 300);
-	public static final Supplier<Item> DARK_OAK_CABINET = registerFuelBlockWithTab("dark_oak_cabinet",
-		ModBlocks.DARK_OAK_CABINET.get(), basicItem(), 300);
-	public static final Supplier<Item> MANGROVE_CABINET = registerFuelBlockWithTab("mangrove_cabinet",
-		ModBlocks.MANGROVE_CABINET.get(), basicItem(), 300);
-	public static final Supplier<Item> CHERRY_CABINET = registerFuelBlockWithTab("cherry_cabinet",
-		ModBlocks.CHERRY_CABINET.get(), basicItem(), 300);
-	public static final Supplier<Item> BAMBOO_CABINET = registerFuelBlockWithTab("bamboo_cabinet",
-		ModBlocks.BAMBOO_CABINET.get(), basicItem(), 300);
+	public static final Supplier<Item> SAFETY_NET = registerBlockWithTab("safety_net",
+		BlockItem::new, ModBlocks.SAFETY_NET.get(), basicItem());
+	public static final Supplier<Item> OAK_CABINET = registerBlockWithTab("oak_cabinet",
+		BlockItem::new, ModBlocks.OAK_CABINET.get(), basicItem());
+	public static final Supplier<Item> SPRUCE_CABINET = registerBlockWithTab("spruce_cabinet",
+		BlockItem::new, ModBlocks.SPRUCE_CABINET.get(), basicItem());
+	public static final Supplier<Item> BIRCH_CABINET = registerBlockWithTab("birch_cabinet",
+		BlockItem::new, ModBlocks.BIRCH_CABINET.get(), basicItem());
+	public static final Supplier<Item> JUNGLE_CABINET = registerBlockWithTab("jungle_cabinet",
+		BlockItem::new, ModBlocks.JUNGLE_CABINET.get(), basicItem());
+	public static final Supplier<Item> ACACIA_CABINET = registerBlockWithTab("acacia_cabinet",
+		BlockItem::new, ModBlocks.ACACIA_CABINET.get(), basicItem());
+	public static final Supplier<Item> DARK_OAK_CABINET = registerBlockWithTab("dark_oak_cabinet",
+		BlockItem::new, ModBlocks.DARK_OAK_CABINET.get(), basicItem());
+	public static final Supplier<Item> MANGROVE_CABINET = registerBlockWithTab("mangrove_cabinet",
+		BlockItem::new, ModBlocks.MANGROVE_CABINET.get(), basicItem());
+	public static final Supplier<Item> CHERRY_CABINET = registerBlockWithTab("cherry_cabinet",
+		BlockItem::new, ModBlocks.CHERRY_CABINET.get(), basicItem());
+	public static final Supplier<Item> BAMBOO_CABINET = registerBlockWithTab("bamboo_cabinet",
+		BlockItem::new, ModBlocks.BAMBOO_CABINET.get(), basicItem());
 	// TODO: Not yet! Make it boot first!
-//	public static final Supplier<Item> PALE_OAK_CABINET = registerFuelBlockWithTab("pale_oak_cabinet",
-//		ModBlocks.PALE_OAK_CABINET.get(), basicItem(), 300);
+//	public static final Supplier<Item> PALE_OAK_CABINET = registerBlockWithTab("pale_oak_cabinet",
+//		BlockItem::new, ModBlocks.PALE_OAK_CABINET.get(), basicItem());
 	public static final Supplier<Item> CRIMSON_CABINET = registerBlockWithTab("crimson_cabinet",
 		BlockItem::new, ModBlocks.CRIMSON_CABINET.get(), basicItem());
 	public static final Supplier<Item> WARPED_CABINET = registerBlockWithTab("warped_cabinet",
 		BlockItem::new, ModBlocks.WARPED_CABINET.get(), basicItem());
-	public static final Supplier<Item> TATAMI = registerFuelBlockWithTab("tatami",
-		ModBlocks.TATAMI.get(), basicItem(), 400);
-	public static final Supplier<Item> FULL_TATAMI_MAT = registerFuelBlockWithTab("full_tatami_mat",
-		ModBlocks.FULL_TATAMI_MAT.get(), basicItem(), 200);
-	public static final Supplier<Item> HALF_TATAMI_MAT = registerFuelBlockWithTab("half_tatami_mat",
-		ModBlocks.HALF_TATAMI_MAT.get(), basicItem(), 100);
-	public static final Supplier<Item> CANVAS_RUG = registerFuelBlockWithTab("canvas_rug",
-		ModBlocks.CANVAS_RUG.get(), basicItem(), 200);
+	public static final Supplier<Item> TATAMI = registerBlockWithTab("tatami",
+		BlockItem::new, ModBlocks.TATAMI.get(), basicItem());
+	public static final Supplier<Item> FULL_TATAMI_MAT = registerBlockWithTab("full_tatami_mat",
+		BlockItem::new, ModBlocks.FULL_TATAMI_MAT.get(), basicItem());
+	public static final Supplier<Item> HALF_TATAMI_MAT = registerBlockWithTab("half_tatami_mat",
+		BlockItem::new, ModBlocks.HALF_TATAMI_MAT.get(), basicItem());
+	public static final Supplier<Item> CANVAS_RUG = registerBlockWithTab("canvas_rug",
+		BlockItem::new, ModBlocks.CANVAS_RUG.get(), basicItem());
 	public static final Supplier<Item> ROPE_FENCE = registerBlockWithTab("rope_fence",
 		BlockItem::new, ModBlocks.ROPE_FENCE.get(), basicItem());
 	public static final Supplier<Item> ROPE_FENCE_GATE = registerBlockWithTab("rope_fence_gate",
@@ -318,9 +309,9 @@ public class ModItems
 	public static final Supplier<Item> GOLDEN_KNIFE = registerWithTab("golden_knife",
 		KnifeItem::new, knifeItem(ToolMaterial.GOLD));
 
-	public static final Supplier<Item> STRAW = registerFuelWithTab("straw", basicItem(), 100);
-	public static final Supplier<Item> CANVAS = registerFuelWithTab("canvas", basicItem(), 400);
-	public static final Supplier<Item> TREE_BARK = registerFuelWithTab("tree_bark", basicItem(), 200);
+	public static final Supplier<Item> STRAW = registerWithTab("straw", Item::new, basicItem());
+	public static final Supplier<Item> CANVAS = registerWithTab("canvas", Item::new, basicItem());
+	public static final Supplier<Item> TREE_BARK = registerWithTab("tree_bark", Item::new, basicItem());
 
 	// Wild Crops
 	public static final Supplier<Item> SANDY_SHRUB = registerBlockWithTab("sandy_shrub",

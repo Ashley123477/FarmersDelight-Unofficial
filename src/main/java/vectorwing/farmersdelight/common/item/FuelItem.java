@@ -7,6 +7,10 @@ import net.minecraft.world.level.block.entity.FuelValues;
 
 import javax.annotation.Nullable;
 
+/**
+ * Deprecated - Fuel is now defined in a NeoForge datamap: {@link NeoForgeDataMaps#FURNACE_FUELS}.
+ */
+@Deprecated(forRemoval = true)
 public class FuelItem extends Item
 {
 	public final int burnTime;
