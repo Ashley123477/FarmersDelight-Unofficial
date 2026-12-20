@@ -95,11 +95,7 @@ public class BasketBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
 
 	@Override
 	public void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-		if (level.getBlockEntity(pos) instanceof BasketBlockEntity basket) {
-			Containers.dropContents(level, pos, basket);
-			level.updateNeighbourForOutputSignal(pos, this);
-		}
-
+		level.updateNeighbourForOutputSignal(pos, this);
 		super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
 	}
 

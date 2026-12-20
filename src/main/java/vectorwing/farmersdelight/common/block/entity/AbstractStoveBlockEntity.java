@@ -58,6 +58,13 @@ public abstract class AbstractStoveBlockEntity extends BlockEntity implements Cl
 	}
 
 	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (level != null) {
+			ItemUtils.dropItems(level, pos, getItems());
+		}
+	}
+
+	@Override
 	public void loadAdditional(ValueInput input) {
 		super.loadAdditional(input);
 

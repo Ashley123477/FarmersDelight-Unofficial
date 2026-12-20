@@ -1,5 +1,6 @@
 package vectorwing.farmersdelight.common.block.entity;
 
+import net.minecraft.world.Containers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -73,6 +74,13 @@ public class CuttingBoardBlockEntity extends SyncedBlockEntity implements Cleara
 				ModBlockEntityTypes.CUTTING_BOARD.get(),
 				(be, context) -> be.getInventory()
 		);
+	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (level != null) {
+			Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), getStoredItem());
+		}
 	}
 
 	@Override

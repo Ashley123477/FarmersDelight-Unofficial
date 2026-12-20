@@ -1,5 +1,6 @@
 package vectorwing.farmersdelight.common.block.entity;
 
+import net.minecraft.world.Containers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -127,6 +128,13 @@ public class SkilletBlockEntity extends SyncedBlockEntity implements HeatableBlo
 	private Optional<RecipeHolder<CampfireCookingRecipe>> getMatchingRecipe(ItemStack stack) {
 		if (!(level instanceof ServerLevel serverLevel)) return Optional.empty();
 		return this.quickCheck.getRecipeFor(new SingleRecipeInput(stack), serverLevel);
+	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (level != null) {
+			Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), getStoredStack());
+		}
 	}
 
 	@Override

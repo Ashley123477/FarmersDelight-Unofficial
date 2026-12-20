@@ -183,14 +183,6 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 		entity.hurt(ModDamageTypes.getSimpleDamageSource(level, ModDamageTypes.STOVE_BURN), 1.0F);
 	}
 
-	@Override
-	public void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-		if (level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity) {
-			ItemUtils.dropItems(level, pos, stoveEntity.getItems());
-		}
-		super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
-	}
-
 	/**
 	 * Checks if the state is a Stove, and if the grilling area is being obstructed by the block above.
 	 */

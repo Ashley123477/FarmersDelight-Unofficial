@@ -1,5 +1,6 @@
 package vectorwing.farmersdelight.common.block.entity;
 
+import net.minecraft.world.Containers;
 import com.google.common.collect.Lists;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
@@ -164,6 +165,14 @@ public class CookingPotBlockEntity extends SyncedBlockEntity implements MenuProv
 			return ItemStack.EMPTY;
 		}
 		return cookingPotStack.getOrDefault(ModDataComponents.CONTAINER.get(), ItemStackWrapper.EMPTY).getStack();
+	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (level != null) {
+			Containers.dropContents(level, pos, getDroppableInventory());
+			getUsedRecipesAndPopExperience(level, Vec3.atCenterOf(pos));
+		}
 	}
 
 	@Override
