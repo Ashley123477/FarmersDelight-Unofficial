@@ -28,7 +28,6 @@ public class NourishmentEffect extends MobEffect
 					&& player.isHurt()
 					&& foodData.getSaturationLevel() > 0.0;
 			if (!isPlayerHealingWithSaturation) {
-				// TODO: See if this works.
 				foodData.exhaustionLevel = 0;
 			}
 		}

@@ -97,7 +97,6 @@ public class CookingRecipeCategory implements IRecipeCategory<RecipeHolder<Cooki
 			for (int column = 0; column < 3; ++column) {
 				int inputIndex = row * 3 + column;
 				if (inputIndex < recipeIngredients.size()) {
-					// TODO: Verify if the replacement for addItemStacks() works.
 					builder.addSlot(RecipeIngredientRole.INPUT, (column * borderSlotSize) + 1, (row * borderSlotSize) + 1).add(recipeIngredients.get(inputIndex));
 				}
 			}

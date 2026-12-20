@@ -1,18 +1,20 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
-issueTrackerURL = "https://github.com/vectorwing/FarmersDelight/issues"
+issueTrackerURL = "https://github.com/Ashley123477/FarmersDelight-Unofficial/issues"
 license="${mod_license}"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${mod_version}"
 displayName = "${mod_name}"
-displayURL = "https://github.com/vectorwing/FarmersDelight"
+displayURL = "https://github.com/Ashley123477/FarmersDelight-Unofficial"
 logoFile = "logo.png"
 logoBlur = false
-credits = "Chloe Dawn, Grimmauld, CDAGaming, TelepathicGrunt, XFactHD, GizmoThemoonPig, ConductiveFoam, simibubi, MerchantPug, Jozufozu, bagel, Silk, SkySom, Eutro, RaymondBlaze and many others!"
+credits = "Chloe Dawn, Grimmauld, CDAGaming, TelepathicGrunt, XFactHD, GizmoThemoonPig, ConductiveFoam, simibubi, MerchantPug, Jozufozu, bagel, Silk, SkySom, Eutro, RaymondBlaze and many others! Unofficial NeoForge 26.1.2 port by Ashley123477, not endorsed by vectorwing."
 authors = "${mod_authors}"
-description = "A cozy farming and cooking expansion for Minecraft!"
+description = '''A cozy farming and cooking expansion for Minecraft!
+
+Unofficial NeoForge 26.1.2 port of Farmer's Delight by vectorwing. Not made or endorsed by the original author.'''
 enumExtensions="META-INF/enumextensions.json"
 ## Catalogue mod compatibility
 itemIcon = "farmersdelight:stove"

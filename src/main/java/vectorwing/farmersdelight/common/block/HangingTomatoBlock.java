@@ -47,7 +47,6 @@ public class HangingTomatoBlock extends TomatoBlock
 		}
 	}
 
-	// TODO: Verify if this is working.
 	public static boolean placeRope(Level level, BlockPos pos) {
 		Optional<Holder.Reference<Block>> configuredRopeBlock = BuiltInRegistries.BLOCK.get(Identifier.parse(Configuration.DEFAULT_TOMATO_VINE_ROPE.get()));
 		Block ropeBlock = configuredRopeBlock.map(Holder.Reference::value).orElseGet(ModBlocks.ROPE);

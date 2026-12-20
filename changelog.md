@@ -1,5 +1,15 @@
 # Changelog
 
+## 26.1.2-1.3.4 (unofficial port)
+
+- Unofficial NeoForge 26.1.2 port of Farmer's Delight 1.3.4, with the same content, ids and API;
+- Requires NeoForge 26.1.2.130 or newer and Java 25;
+- Recipes, loot tables, models and item definitions were updated to the 26.1 formats;
+- Villager and Wandering Trader trades are now data files, still toggled by the same config options;
+- Milk Bottle removes one random effect and Hot Cocoa one random harmful effect, since effect cures no longer exist;
+- EMI and CraftTweaker integrations are disabled until those mods update.
+
+
 ## 1.3.4
 
 ### Fixes

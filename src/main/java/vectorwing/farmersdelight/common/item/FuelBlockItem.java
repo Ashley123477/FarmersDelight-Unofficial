@@ -26,7 +26,6 @@ public class FuelBlockItem extends BlockItem
 		this.burnTime = burnTime;
 	}
 
-	// TODO: Decide if this class is obsolete due to datamaps.
 	@Override
 	public int getBurnTime(ItemStack stack, @Nullable RecipeType<?> recipeType, FuelValues fuelValues) {
 		return this.burnTime;
