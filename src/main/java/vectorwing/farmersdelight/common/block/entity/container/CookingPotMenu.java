@@ -1,20 +1,23 @@
 package vectorwing.farmersdelight.common.block.entity.container;
 
 
-import com.mojang.datafixers.util.Pair;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.recipebook.ServerPlaceRecipe;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.player.StackedContents;
+import net.minecraft.world.entity.player.StackedItemContents;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.items.ItemStackHandler;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import net.neoforged.neoforge.transfer.item.ItemUtil;
+import net.neoforged.neoforge.transfer.item.ItemStacksResourceHandler;
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import vectorwing.farmersdelight.FarmersDelight;
 import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
@@ -22,9 +25,10 @@ import vectorwing.farmersdelight.common.registry.ModBlocks;
 import vectorwing.farmersdelight.common.registry.ModMenuTypes;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
+import java.util.List;
 import java.util.Objects;
 
-public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotRecipe>
+public class CookingPotMenu extends RecipeBookMenu
 {
 	public static final Identifier EMPTY_CONTAINER_SLOT_BOWL = Identifier.fromNamespaceAndPath(FarmersDelight.MODID, "item/empty_container_slot_bowl");
 
@@ -33,7 +37,7 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotReci
 	public static final int INDEX_OUTPUT = 8;
 
 	public final CookingPotBlockEntity blockEntity;
-	public final ItemStackHandler inventory;
+	public final ItemStacksResourceHandler inventory;
 	private final ContainerData cookingPotData;
 	private final ContainerLevelAccess canInteractWithCallable;
 	protected final Level level;
@@ -58,7 +62,7 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotReci
 		int borderSlotSize = 18;
 		for (int row = 0; row < 2; ++row) {
 			for (int column = 0; column < 3; ++column) {
-				this.addSlot(new SlotItemHandler(inventory, (row * 3) + column,
+				this.addSlot(new ResourceHandlerSlot(inventory, inventory::set, (row * 3) + column,
 						inputStartX + (column * borderSlotSize),
 						inputStartY + (row * borderSlotSize)));
 			}
@@ -68,10 +72,10 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotReci
 		this.addSlot(new CookingPotMealSlot(inventory, 6, 124, 26));
 
 		// Bowl Input
-		this.addSlot(new SlotItemHandler(inventory, 7, 92, 55)
+		this.addSlot(new ResourceHandlerSlot(inventory, inventory::set, 7, 92, 55)
 		{
-			public Pair<Identifier, Identifier> getNoItemIcon() {
-				return Pair.of(InventoryMenu.BLOCK_ATLAS, EMPTY_CONTAINER_SLOT_BOWL);
+			public Identifier getNoItemIcon() {
+				return EMPTY_CONTAINER_SLOT_BOWL;
 			}
 		});
 
@@ -161,51 +165,37 @@ public class CookingPotMenu extends RecipeBookMenu<RecipeWrapper, CookingPotReci
 	}
 
 	@Override
-	public void fillCraftSlotsStackedContents(StackedContents helper) {
-		for (int i = 0; i < inventory.getSlots(); i++) {
-			helper.accountSimpleStack(inventory.getStackInSlot(i));
+	public void fillCraftSlotsStackedContents(StackedItemContents stackedContents) {
+		for (int i = 0; i < inventory.size(); i++) {
+			stackedContents.accountSimpleStack(ItemUtil.getStack(inventory, i));
 		}
 	}
 
 	@Override
-	public void clearCraftingContent() {
-		for (int i = 0; i < 6; i++) {
-			this.inventory.setStackInSlot(i, ItemStack.EMPTY);
-		}
-	}
+	public RecipeBookMenu.PostPlaceAction handlePlacement(
+			boolean useMaxItems, boolean allowDroppingItemsToClear, RecipeHolder<?> recipe, ServerLevel level, Inventory inventory
+	) {
+		final List<Slot> ingredientSlots = List.of(this.getSlot(0), this.getSlot(1), this.getSlot(2), this.getSlot(3), this.getSlot(4), this.getSlot(5));
+		return ServerPlaceRecipe.placeRecipe(new ServerPlaceRecipe.CraftingMenuAccess<CookingPotRecipe>() {
+			@Override
+			public void fillCraftSlotsStackedContents(StackedItemContents stackedContents) {
+				CookingPotMenu.this.fillCraftSlotsStackedContents(stackedContents);
+			}
 
-	@Override
-	public boolean recipeMatches(RecipeHolder<CookingPotRecipe> recipe) {
-		return recipe.value().matches(new RecipeWrapper(inventory), level);
-	}
+			@Override
+			public void clearCraftingContent() {
+				ingredientSlots.forEach(s -> s.set(ItemStack.EMPTY));
+			}
 
-	@Override
-	public int getResultSlotIndex() {
-		return 7;
-	}
-
-	@Override
-	public int getGridWidth() {
-		return 3;
-	}
-
-	@Override
-	public int getGridHeight() {
-		return 2;
-	}
-
-	@Override
-	public int getSize() {
-		return 7;
+			@Override
+			public boolean recipeMatches(RecipeHolder<CookingPotRecipe> recipe) {
+				return recipe.value().matches(new RecipeWrapper(IItemHandler.of(CookingPotMenu.this.inventory)), level);
+			}
+		}, 3, 2, ingredientSlots, ingredientSlots, inventory, (RecipeHolder<CookingPotRecipe>) recipe, useMaxItems, allowDroppingItemsToClear);
 	}
 
 	@Override
 	public RecipeBookType getRecipeBookType() {
 		return RecipeBookType.valueOf("FARMERSDELIGHT_COOKING");
-	}
-
-	@Override
-	public boolean shouldMoveToInventory(int slot) {
-		return slot < (getGridWidth() * getGridHeight());
 	}
 }

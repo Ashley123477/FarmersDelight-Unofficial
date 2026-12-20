@@ -3,15 +3,19 @@ package vectorwing.farmersdelight.common.utility;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Containers;
+import net.minecraft.world.ItemStackWithSlot;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
@@ -59,6 +63,28 @@ public class ItemUtils
 			}
 		}
 		return false;
+	}
+
+	public static void saveInventory(ValueOutput output, NonNullList<ItemStack> stacks) {
+		ValueOutput.TypedOutputList<ItemStackWithSlot> items = output.list("Items", ItemStackWithSlot.CODEC);
+		for (int i = 0; i < stacks.size(); i++) {
+			ItemStack stack = stacks.get(i);
+			if (!stack.isEmpty()) {
+				items.add(new ItemStackWithSlot(i, stack));
+			}
+		}
+		output.putInt("Size", stacks.size());
+	}
+
+	public static void loadInventory(ValueInput input, NonNullList<ItemStack> stacks) {
+		for (int i = 0; i < stacks.size(); i++) {
+			stacks.set(i, ItemStack.EMPTY);
+		}
+		for (ItemStackWithSlot item : input.listOrEmpty("Items", ItemStackWithSlot.CODEC)) {
+			if (item.isValidInContainer(stacks.size())) {
+				stacks.set(item.slot(), item.stack());
+			}
+		}
 	}
 
 	public static void spawnItemEntity(Level level, ItemStack stack, double x, double y, double z, double xMotion, double yMotion, double zMotion) {
