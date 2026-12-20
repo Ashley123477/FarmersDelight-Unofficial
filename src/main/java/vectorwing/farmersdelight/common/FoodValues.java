@@ -140,6 +140,8 @@ public class FoodValues
 		.nutrition(12).saturationModifier(0.8f).build();
 	public static final FoodProperties FISH_STEW = (new FoodProperties.Builder())
 		.nutrition(12).saturationModifier(0.8f).build();
+	public static final FoodProperties ONION_SOUP = (new FoodProperties.Builder())
+		.nutrition(12).saturationModifier(0.8f).build();
 	public static final FoodProperties CHICKEN_SOUP = (new FoodProperties.Builder())
 		.nutrition(12).saturationModifier(0.8f).build();
 	public static final FoodProperties FRIED_RICE = (new FoodProperties.Builder())
@@ -243,16 +245,18 @@ public class FoodValues
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 0)))
 			.build();
 		public static final Consumable CAKE_SLICE = Consumables.defaultFood()
+			.consumeSeconds(0.8F)
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 400, 0, false, false), 1.0F))
 			.build();
 		public static final Consumable PIE_SLICE = Consumables.defaultFood()
+			.consumeSeconds(0.8F)
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 600, 0, false, false), 1.0F))
 			.build();
 		public static final Consumable CHICKEN_CUTS = Consumables.defaultFood()
 			.consumeSeconds(0.8F)
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0), 0.3F))
 			.build();
-		public static final Consumable GLOW_BERRY_CUSTARD = Consumables.defaultDrink()
+		public static final Consumable GLOW_BERRY_CUSTARD = Consumables.defaultFood()
 			.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0)))
 			.build();
 		public static final Consumable FRUIT_SALAD = Consumables.defaultFood()

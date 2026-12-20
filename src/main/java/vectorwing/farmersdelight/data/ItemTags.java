@@ -113,6 +113,7 @@ public class ItemTags extends ItemTagsProvider
 	}
 
 	private void registerModTags() {
+		tag(ModTags.Items.FLINT_TOOL_MATERIALS).add(Items.FLINT);
 		tag(ModTags.Items.SNACKS).add(
 			ModItems.BARBECUE_STICK.get(),
 			ModItems.EGG_SANDWICH.get(),

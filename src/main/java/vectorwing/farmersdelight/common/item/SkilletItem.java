@@ -106,16 +106,6 @@ public class SkilletItem extends BlockItem
 			}
 		}
 	}
-//
-//	@Override
-//	public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
-//		return !player.isCreative();
-//	}
-
-//	@Override
-//	public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-//		return true;
-//	}
 
 	@Override
 	public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {

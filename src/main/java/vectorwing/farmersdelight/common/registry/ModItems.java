@@ -95,7 +95,7 @@ public class ModItems
 					Tool.Rule.deniesDrops(holderGetter.getOrThrow(material.incorrectBlocksForDrops())),
 					Tool.Rule.minesAndDrops(holderGetter.getOrThrow(ModTags.Blocks.MINEABLE_WITH_KNIFE), material.speed())
 				), 1.0F, 1, false))
-			.component(DataComponents.WEAPON, new Weapon(2));
+			.component(DataComponents.WEAPON, new Weapon(0));
 	}
 
 	public static Item.Properties foodItem(FoodProperties food) {
@@ -140,7 +140,7 @@ public class ModItems
 			.enchantable(SkilletItem.SKILLET_MATERIAL.enchantmentValue())
 			.attributes(SkilletItem.createAttributes(SkilletItem.SKILLET_MATERIAL, 5.0F, -3.1F))
 			.component(DataComponents.TOOL, new Tool(Collections.emptyList(), 1.0F, 1, false))
-			.component(DataComponents.WEAPON, new Weapon(1)));
+			.component(DataComponents.WEAPON, new Weapon(0)));
 	public static final Supplier<Item> CUTTING_BOARD = registerBlockWithTab("cutting_board",
 		BlockItem::new, ModBlocks.CUTTING_BOARD, basicItem());
 	public static final Supplier<Item> WOODEN_BASKET = registerBlockWithTab("wooden_basket",
@@ -366,6 +366,7 @@ public class ModItems
 			public void registerBlocks(Map<Block, Item> blockToItemMap, Item item) {
 				super.registerBlocks(blockToItemMap, item);
 				blockToItemMap.put(ModBlocks.TOMATO_CROP.get(), item);
+				blockToItemMap.put(ModBlocks.TOMATO_CROP_ON_ROPE.get(), item);
 			}
 		}, ModBlocks.BUDDING_TOMATO_CROP, basicItem());
 	public static final Supplier<Item> ROTTEN_TOMATO = registerWithTab("rotten_tomato",
@@ -432,15 +433,15 @@ public class ModItems
 	public static final Supplier<Item> CHOCOLATE_PIE = registerBlockWithTab("chocolate_pie",
 		PlaceableItem::new, ModBlocks.CHOCOLATE_PIE, basicItem());
 	public static final Supplier<Item> CAKE_SLICE = registerWithTab("cake_slice",
-		Item::new, foodItem(FoodValues.CAKE_SLICE, FoodValues.ConsumableValues.CAKE_SLICE));
+		ConsumableItem::new, foodItem(FoodValues.CAKE_SLICE, FoodValues.ConsumableValues.CAKE_SLICE));
 	public static final Supplier<Item> APPLE_PIE_SLICE = registerWithTab("apple_pie_slice",
-		Item::new, foodItem(FoodValues.PIE_SLICE, FoodValues.ConsumableValues.PIE_SLICE));
+		ConsumableItem::new, foodItem(FoodValues.PIE_SLICE, FoodValues.ConsumableValues.PIE_SLICE));
 	public static final Supplier<Item> SWEET_BERRY_CHEESECAKE_SLICE = registerWithTab("sweet_berry_cheesecake_slice",
-		Item::new, foodItem(FoodValues.PIE_SLICE, FoodValues.ConsumableValues.PIE_SLICE));
+		ConsumableItem::new, foodItem(FoodValues.PIE_SLICE, FoodValues.ConsumableValues.PIE_SLICE));
 	public static final Supplier<Item> CHOCOLATE_PIE_SLICE = registerWithTab("chocolate_pie_slice",
-		Item::new, foodItem(FoodValues.PIE_SLICE, FoodValues.ConsumableValues.PIE_SLICE));
+		ConsumableItem::new, foodItem(FoodValues.PIE_SLICE, FoodValues.ConsumableValues.PIE_SLICE));
 	public static final Supplier<Item> PUMPKIN_PIE_SLICE = registerWithTab("pumpkin_pie_slice",
-		Item::new, foodItem(FoodValues.PIE_SLICE, FoodValues.ConsumableValues.PIE_SLICE));
+		ConsumableItem::new, foodItem(FoodValues.PIE_SLICE, FoodValues.ConsumableValues.PIE_SLICE));
 	public static final Supplier<Item> SWEET_BERRY_COOKIE = registerWithTab("sweet_berry_cookie",
 		Item::new, foodItem(FoodValues.COOKIES, FoodValues.ConsumableValues.FAST_FOOD));
 	public static final Supplier<Item> HONEY_COOKIE = registerWithTab("honey_cookie",
@@ -459,34 +460,34 @@ public class ModItems
 		properties -> new ConsumableItem(properties, true),
 		bowlFoodItem(FoodValues.MIXED_SALAD, FoodValues.ConsumableValues.MIXED_SALAD));
 	public static final Supplier<Item> NETHER_SALAD = registerWithTab("nether_salad",
-		ConsumableItem::new,
+		properties -> new ConsumableItem(properties, false),
 		bowlFoodItem(FoodValues.NETHER_SALAD, FoodValues.ConsumableValues.NETHER_SALAD));
 	public static final Supplier<Item> BARBECUE_STICK = registerWithTab("barbecue_stick",
-		ConsumableItem::new, foodItem(FoodValues.BARBECUE_STICK));
+		Item::new, foodItem(FoodValues.BARBECUE_STICK));
 	public static final Supplier<Item> EGG_SANDWICH = registerWithTab("egg_sandwich",
-		ConsumableItem::new, foodItem(FoodValues.EGG_SANDWICH));
+		Item::new, foodItem(FoodValues.EGG_SANDWICH));
 	public static final Supplier<Item> CHICKEN_SANDWICH = registerWithTab("chicken_sandwich",
-		ConsumableItem::new, foodItem(FoodValues.CHICKEN_SANDWICH));
+		Item::new, foodItem(FoodValues.CHICKEN_SANDWICH));
 	public static final Supplier<Item> HAMBURGER = registerWithTab("hamburger",
-		ConsumableItem::new, foodItem(FoodValues.HAMBURGER));
+		Item::new, foodItem(FoodValues.HAMBURGER));
 	public static final Supplier<Item> BACON_SANDWICH = registerWithTab("bacon_sandwich",
-		ConsumableItem::new, foodItem(FoodValues.BACON_SANDWICH));
+		Item::new, foodItem(FoodValues.BACON_SANDWICH));
 	public static final Supplier<Item> MUTTON_WRAP = registerWithTab("mutton_wrap",
-		ConsumableItem::new, foodItem(FoodValues.MUTTON_WRAP));
+		Item::new, foodItem(FoodValues.MUTTON_WRAP));
 	public static final Supplier<Item> DUMPLINGS = registerWithTab("dumplings",
-		ConsumableItem::new, foodItem(FoodValues.DUMPLINGS));
+		Item::new, foodItem(FoodValues.DUMPLINGS));
 	public static final Supplier<Item> STUFFED_POTATO = registerWithTab("stuffed_potato",
-		ConsumableItem::new, foodItem(FoodValues.STUFFED_POTATO));
+		Item::new, foodItem(FoodValues.STUFFED_POTATO));
 	public static final Supplier<Item> CABBAGE_ROLLS = registerWithTab("cabbage_rolls",
-		ConsumableItem::new, foodItem(FoodValues.CABBAGE_ROLLS));
+		Item::new, foodItem(FoodValues.CABBAGE_ROLLS));
 	public static final Supplier<Item> SALMON_ROLL = registerWithTab("salmon_roll",
-		ConsumableItem::new, foodItem(FoodValues.SALMON_ROLL));
+		Item::new, foodItem(FoodValues.SALMON_ROLL));
 	public static final Supplier<Item> COD_ROLL = registerWithTab("cod_roll",
-		ConsumableItem::new, foodItem(FoodValues.COD_ROLL));
+		Item::new, foodItem(FoodValues.COD_ROLL));
 	public static final Supplier<Item> KELP_ROLL = registerWithTab("kelp_roll",
-		ConsumableItem::new, foodItem(FoodValues.KELP_ROLL, FoodValues.ConsumableValues.KELP_ROLL));
+		Item::new, foodItem(FoodValues.KELP_ROLL, FoodValues.ConsumableValues.KELP_ROLL));
 	public static final Supplier<Item> KELP_ROLL_SLICE = registerWithTab("kelp_roll_slice",
-		ConsumableItem::new, foodItem(FoodValues.KELP_ROLL_SLICE, FoodValues.ConsumableValues.FAST_FOOD));
+		Item::new, foodItem(FoodValues.KELP_ROLL_SLICE, FoodValues.ConsumableValues.FAST_FOOD));
 
 	// Soups and Stews
 	public static final Supplier<Item> COOKED_RICE = registerWithTab("cooked_rice",
@@ -521,8 +522,7 @@ public class ModItems
 		bowlFoodItem(FoodValues.NOODLE_SOUP, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
 	public static final Supplier<Item> ONION_SOUP = registerWithTab("onion_soup",
 		properties -> new ConsumableItem(properties, true),
-		// TODO: Double check consumable...
-		bowlFoodItem(FoodValues.SHEPHERDS_PIE, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
+		bowlFoodItem(FoodValues.ONION_SOUP, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
 
 	// Plated Meals
 	public static final Supplier<Item> BACON_AND_EGGS = registerWithTab("bacon_and_eggs",
@@ -554,7 +554,7 @@ public class ModItems
 		bowlFoodItem(FoodValues.SQUID_INK_PASTA, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
 	public static final Supplier<Item> GRILLED_SALMON = registerWithTab("grilled_salmon",
 		properties -> new ConsumableItem(properties, true),
-		bowlFoodItem(FoodValues.GRILLED_SALMON, FoodValues.ConsumableValues.NOURISHMENT_LONG_DURATION));
+		bowlFoodItem(FoodValues.GRILLED_SALMON, FoodValues.ConsumableValues.NOURISHMENT_MEDIUM_DURATION));
 
 	// Feasts
 	public static final Supplier<Item> ROAST_CHICKEN_BLOCK = registerBlockWithTab("roast_chicken_block",

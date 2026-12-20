@@ -6,5 +6,5 @@ import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class ModMaterials
 {
-	public static final ToolMaterial FLINT = new ToolMaterial(BlockTags.INCORRECT_FOR_STONE_TOOL, 131, 4.0F, 1.0F, 5, ModTags.Items.FLINT_TOOL_MATERIALS);
+	public static final ToolMaterial FLINT = new ToolMaterial(BlockTags.INCORRECT_FOR_WOODEN_TOOL, 131, 4.0F, 1.0F, 5, ModTags.Items.FLINT_TOOL_MATERIALS);
 }
