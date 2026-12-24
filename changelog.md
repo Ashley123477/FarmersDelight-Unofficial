@@ -1,5 +1,12 @@
 # Changelog
 
+## 26.1.2-1.3.4.1 (unofficial port)
+
+- Fixed a crash when taking a roll from a placed Rice Roll Medley;
+- Fixed Mushroom Stew, Beetroot Soup and Rabbit Stew giving less Nourishment each time they're eaten, until it stopped working;
+- Fixed players starting to eat their food while placing it on a Stove;
+- Fixed the handheld Skillet showing the "use your other hand" message while cooking normally.
+
 ## 26.1.2-1.3.4 (unofficial port)
 
 - Unofficial NeoForge 26.1.2 port of Farmer's Delight 1.3.4, with the same content, ids and API;
