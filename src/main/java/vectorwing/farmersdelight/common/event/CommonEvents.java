@@ -29,7 +29,7 @@ public class CommonEvents
 
 			if (soupEffects != null) {
 				for (MobEffectInstance effect : soupEffects.effects()) {
-					entity.addEffect(effect);
+					entity.addEffect(new MobEffectInstance(effect));
 				}
 			}
 		}
