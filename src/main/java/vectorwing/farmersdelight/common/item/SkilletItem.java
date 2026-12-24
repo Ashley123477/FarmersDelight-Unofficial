@@ -150,10 +150,16 @@ public class SkilletItem extends BlockItem
 			}
 
 			Optional<RecipeHolder<CampfireCookingRecipe>> recipe = getCookingRecipe(cookingStack, level);
-			if (recipe.isPresent()) {
+			boolean canCook = level.isClientSide()
+				? level.recipeAccess().propertySet(RecipePropertySet.CAMPFIRE_INPUT).test(cookingStack)
+				: recipe.isPresent();
+			if (canCook) {
 				if (player.isUnderWater()) {
 					player.sendOverlayMessage(TextUtils.item("skillet.underwater"));
 					return InteractionResult.PASS;
+				}
+				if (level.isClientSide()) {
+					return InteractionResult.CONSUME;
 				}
 				ItemStack cookingStackCopy = cookingStack.copy();
 				ItemStack cookingStackUnit = cookingStackCopy.split(1);

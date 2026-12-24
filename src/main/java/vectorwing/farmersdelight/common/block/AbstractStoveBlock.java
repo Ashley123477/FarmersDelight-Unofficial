@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.crafting.RecipePropertySet;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -126,9 +127,14 @@ public abstract class AbstractStoveBlock extends BaseEntityBlock
 		if (isStoveTopCovered(level, pos, state)) return InteractionResult.PASS;
 		if (!(level.getBlockEntity(pos) instanceof AbstractStoveBlockEntity stoveEntity)) return InteractionResult.PASS;
 
+		// Recipes only exist on the server, so the client checks the synced campfire inputs instead
+		if (level.isClientSide()) {
+			boolean canCook = level.recipeAccess().propertySet(RecipePropertySet.CAMPFIRE_INPUT).test(heldStack);
+			return canCook ? InteractionResult.CONSUME : InteractionResult.PASS;
+		}
+
 		var maybeRecipe = stoveEntity.getCookingRecipe(heldStack);
 		if (maybeRecipe.isEmpty()) return InteractionResult.PASS;
-		if (level.isClientSide()) return InteractionResult.CONSUME;
 		boolean placeFoodSuccess = stoveEntity.placeFood(player, player.getAbilities().instabuild ? heldStack.copy() : heldStack, maybeRecipe.get());
 		if (!placeFoodSuccess) return InteractionResult.CONSUME;
 		level.playSound(null, pos, SoundEvents.LANTERN_PLACE, SoundSource.BLOCKS, 0.5F, 1.0F);
